@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Madogara Computers</title>
+  <style>
+    /* ---------- Base ---------- */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif}
+    body{background:#f4f6f8;color:#222;line-height:1.5}
+    header{background:#0078d7;color:#fff;padding:1.6rem 1rem;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.12)}
+    header h1{font-size:1.9rem}
+    nav{background:#005fa3;display:flex;justify-content:center;gap:1.25rem;padding:.7rem}
+    nav a{color:#fff;text-decoration:none;font-weight:600}
+    section{max-width:1000px;margin:1.2rem auto;padding:1rem}
+    .hero{background:#e6f0ff;padding:1.8rem;border-radius:12px;text-align:center}
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+    .service-card{background:#fff;padding:1.2rem;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06);transition:transform .18s}
+    .service-card:hover{transform:translateY(-6px)}
+    .contact p{text-align:center;margin-bottom:.6rem}
+    form{display:flex;flex-direction:column;gap:.8rem;background:#fff;padding:1rem;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    input,textarea{padding:.7rem;border:1px solid #d3d7db;border-radius:8px;font-size:1rem}
+    button{background:#0078d7;color:#fff;border:none;padding:.75rem;border-radius:8px;font-weight:600;cursor:pointer}
+    button:hover{background:#005fa3}
+
+    .map{margin-top:1rem;border-radius:12px;overflow:hidden}
+
+    footer{background:#0078d7;color:#fff;text-align:center;padding:1rem;margin-top:1.5rem}
+
+    /* ---------- WhatsApp floating button ---------- */
+    .whatsapp-btn{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:1200;
+      display:flex;
+      align-items:center;
+      gap:.6rem;
+      background:#25D366;
+      color:#fff;
+      padding:.7rem .9rem;
+      border-radius:50px;
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+      text-decoration:none;
+      font-weight:700;
+      transition:transform .12s;
+    }
+    .whatsapp-btn:hover{transform:translateY(-4px)}
+    .whatsapp-btn .wp-icon{
+      width:34px;height:34px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M20.52 3.478A11.921 11.921 0 0 0 12 0C5.373 0 .1 4.95.1 11.07c0 1.945.5 3.848 1.45 5.53L0 24l7.63-2.01a11.07 11.07 0 0 0 4.37.9c6.627 0 11.999-4.95 11.999-11.07 0-2.98-1.12-5.78-3.48-7.35zM12 21.8a9.73 9.73 0 0 1-3.88-.8l-.28-.12L4.2 20.9l.77-3.6-.18-.29A9.15 9.15 0 0 1 2.3 11.07C2.3 6.06 6.7 2.4 12 2.4c2.6 0 5.03.96 6.87 2.7 1.85 1.74 2.86 4.07 2.86 6.01 0 5.01-4.4 8.67-9.73 8.99z"/></svg>') center/contain no-repeat;border-radius:50%}
+    /* ---------- Built-in chat box ---------- */
+    .chat-toggle{
+      position:fixed;right:18px;bottom:86px;z-index:1200;background:#0078d7;color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.16);cursor:pointer;font-weight:700;font-size:20px
+    }
+    .chat-window{
+      position:fixed;right:18px;bottom:156px;z-index:1200;width:320px;max-width:calc(100% - 40px);background:#fff;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.18);overflow:hidden;display:none;flex-direction:column;
+    }
+    .chat-header{background:#005fa3;color:#fff;padding:.8rem .9rem;font-weight:700}
+    .chat-body{padding:.8rem;height:230px;overflow:auto;background:#f7f9fb;display:flex;flex-direction:column;gap:.6rem}
+    .message{max-width:78%;padding:.55rem .7rem;border-radius:10px;font-size:.95rem}
+    .msg-user{align-self:flex-end;background:#0078d7;color:#fff;border-bottom-right:0}
+    .msg-bot{align-self:flex-start;background:#e6eefc;color:#112; border-bottom-left:0}
+    .chat-input{display:flex;padding:.6rem;border-top:1px solid #e6eefc;gap:.5rem}
+    .chat-input input{flex:1;padding:.6rem;border-radius:8px;border:1px solid #d3d7db}
+    .chat-input button{padding:.5rem .7rem;border-radius:8px;background:#0078d7;color:#fff;border:none;cursor:pointer}
+
+    /* small screens tweaks */
+    @media(max-width:420px){
+      .chat-window{width:92%}
+      .whatsapp-btn{right:12px;bottom:12px}
+      .chat-toggle{right:12px;bottom:74px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Madogara Computers</h1>
+    <p>Your Trusted Computer Services Partner</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home" class="hero">
+    <h2 style="color:#005fa3">Welcome to Madogara Computers</h2>
+    <p>We provide reliable computer online services, printing, internet café services, and ICT training.</p>
+  </section>
+
+  <section id="services">
+    <h2 style="text-align:center;color:#005fa3">Our Services</h2>
+    <div class="services">
+      <div class="service-card"><h3>online services</h3><p>Fast, professional online remita payment.</p></div>
+      <div class="service-card"><h3>Printing & Photocopy</h3><p>High-quality printing, scanning and photocopying.</p></div>
+      <div class="service-card"><h3>Internet & Café</h3><p>Reliable browsing, registrations and online services.</p></div>
+      <div class="service-card"><h3>ICT Training</h3><p>Beginner to intermediate computer training.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 style="text-align:center;color:#005fa3">Contact Us</h2>
+    <p style="text-align:center">Phone: <strong>08086176112</strong> | Email: <strong>buharisaidumadogara@gmail.com</strong></p>
+
+    <form onsubmit="sendMessage(event)" style="max-width:720px;margin:0 auto">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="map" style="max-width:1000px;margin:1rem auto">
+      <h3 style="text-align:center;margin:10px 0">Find Us on the Map</h3>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7858.615067685712!2d8.5201863!3d12.0021794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x11ae817ca0e9f4ef%3A0x6b0eecba6d8e54a!2sKano%2C%20Nigeria!5e0!3m2!1sen!2sng!4v1711368522742!5m2!1sen!2sng"
+        width="100%" height="350" style="border:0" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Madogara Computers. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ---------- WhatsApp Floating Button ---------- -->
+  <!-- Uses your phone in international format (Nigeria +2348086176112) -->
+  <a class="whatsapp-btn" id="whatsappBtn" target="_blank" rel="noopener noreferrer"
+     href="https://wa.me/2348086176112?text=Hello%20Madogara%20Computers%2C%20I%20found%20you%20online%20and%20need%20help.">
+    <span class="wp-icon" aria-hidden="true"></span>
+    Chat on WhatsApp
+  </a>
+
+  <!-- ---------- Built-in Chat Box ---------- -->
+  <div class="chat-toggle" id="chatToggle" title="Open chat">💬</div>
+
+  <div class="chat-window" id="chatWindow" aria-hidden="true">
+    <div class="chat-header">Madogara Chat — Online</div>
+    <div class="chat-body" id="chatBody">
+      <!-- messages injected here -->
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Type a message..." aria-label="Chat input" />
+      <button id="chatSend">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Contact form (simple alert) ----------
+    function sendMessage(e){
+      e.preventDefault();
+      const n = document.getElementById('name').value.trim();
+      const em = document.getElementById('email').value.trim();
+      const m = document.getElementById('message').value.trim();
+      if(!n||!em||!m){ alert('Please complete all fields.'); return }
+      // Simple confirmation - replace with backend integration if available
+      alert('Thank you, ' + n + '! Your message has been received. We will contact you soon.');
+      e.target.reset();
+    }
+
+    // ---------- Built-in Chat logic ----------
+    const chatToggle = document.getElementById('chatToggle');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    // Show/hide chat
+    chatToggle.addEventListener('click', () => {
+      const open = chatWindow.style.display === 'flex';
+      chatWindow.style.display = open ? 'none' : 'flex';
+      chatWindow.setAttribute('aria-hidden', open ? 'true' : 'false');
+      if(!open){ chatInput.focus(); }
+    });
+
+    // Load previous messages from localStorage
+    function loadChat(){
+      const saved = JSON.parse(localStorage.getItem('madogara_chat') || '[]');
+      chatBody.innerHTML = '';
+      saved.forEach(msg => appendMessage(msg.text, msg.from));
+      scrollChatToBottom();
+    }
+
+    // Append message to UI
+    function appendMessage(text, from){
+      const div = document.createElement('div');
+      div.className = 'message ' + (from === 'user' ? 'msg-user' : 'msg-bot');
+      div.textContent = text;
+      chatBody.appendChild(div);
+    }
+
+    // Save message to localStorage
+    function saveMessage(text, from){
+      const saved = JSON.parse(localStorage.getItem('madogara_chat') || '[]');
+      saved.push({text, from, t: Date.now()});
+      localStorage.setItem('madogara_chat', JSON.stringify(saved.slice(-200))); // keep last 200 msgs
+    }
+
+    // Scroll
+    function scrollChatToBottom(){ chatBody.scrollTop = chatBody.scrollHeight; }
+
+    // Simulated bot reply
+    function botReply(userText){
+      // short canned replies - you can expand these or integrate with server for real agents
+      const lower = userText.toLowerCase();
+      let reply = "Thanks for your message. We'll get back to you on " + "08086176112.";
+      if(lower.includes('price')||lower.includes('cost')) reply = "For pricing, please tell us the model or service you need. You can also call 08086176112.";
+      if(lower.includes('repair')) reply = "Tell us the issue (e.g., won't power on, slow, broken screen) and we will advise next steps.";
+      if(lower.includes('hours')||lower.includes('open')) reply = "Our working hours: Mon-Sat 8:00am - 6:00pm.";
+      return reply;
+    }
+
+    // Send handler
+    function handleSend(){
+      const text = chatInput.value.trim();
+      if(!text) return;
+      appendMessage(text,'user'); saveMessage(text,'user'); chatInput.value='';
+      scrollChatToBottom();
+      // Simulate operator typing
+      setTimeout(() => {
+        const reply = botReply(text);
+        appendMessage(reply,'bot'); saveMessage(reply,'bot'); scrollChatToBottom();
+      }, 700);
+    }
+
+    chatSend.addEventListener('click', handleSend);
+    chatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); handleSend(); } });
+
+    // init
+    loadChat();
+
+    // Optional: if user clicks WhatsApp button on mobile, it opens WA app
+    // WhatsApp link already constructed above with phone +2348086176112
+
+   // small UX: hide chat when clicking outside (but not from the chat buttons)
+    document.addEventListener('click', (ev) => {
+      const target = ev.target;
+      if(!chatWindow.contains(target) && target !== chatToggle && chatWindow.style.display === 'flex') {
+        // close chat
+        chatWindow.style.display = 'none';
+        chatWindow.setAttribute('aria-hidden','true');
+      }
+    });
+  </script>
+</body>
+</html>
